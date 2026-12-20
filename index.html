@@ -50,7 +50,10 @@
   .email button { border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit;
     font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; }
   .codebox { background: var(--card); border: 2px solid var(--brand); border-radius: 20px; padding: 22px 18px; text-align: center; }
-  .pill { display: inline-block; background: var(--brand); color: #fff; font-weight: 750; font-size: 13px; letter-spacing: .06em;
+  .pill { display: block; background: var(--brand); color: #fff; font-weight: 850; font-size: 32px; line-height: 1.15; letter-spacing: .02em;
+    margin: -22px -18px 14px; border-radius: 17px 17px 0 0; padding: 16px 12px; }
+  .pill small { display: block; font-size: 14px; font-weight: 600; letter-spacing: .04em; opacity: .85; text-transform: none; }
+  .pill-old {
     text-transform: uppercase; padding: 4px 12px; border-radius: 99px; }
   .codebox .lbl { margin-top: 10px; color: var(--muted); font-size: 14px; }
   .bigcode { font-size: 44px; font-weight: 850; letter-spacing: .06em; color: var(--code); margin: 2px 0 12px; overflow-wrap: anywhere; }
@@ -82,7 +85,7 @@
   </div>
 
   <div class="codebox">
-    <span class="pill" id="offer">3 months free</span>
+    <div class="pill"><small id="offer-for">For iPhone</small><span id="offer">1 YEAR FREE</span></div>
     <div id="has-code">
       <div class="lbl">Your offer code</div>
       <div class="bigcode" id="code">MED32026</div>
@@ -106,10 +109,11 @@
         <p>Paste or type the code above and tap <b>Continue</b>.</p>
         <img class="shot" src="images/ios-3.jpg" alt="Redeem Offer code entry screen" loading="lazy"></div></li>
       <li><div class="step-body"><b>Tap Redeem Offer</b>
-        <p>You'll see <b>3 months free</b> on the Medivara Premium 3 Month Plan. Tap <b>Redeem Offer</b>.</p>
+        <p>You'll see <b class="offer-text">1 year free</b> on the Medivara Premium plan. Tap <b>Redeem Offer</b>.</p>
+        <p class="note" style="margin-top:10px;font-size:14px">The picture shows an older offer. Your screen will show <b class="offer-text">1 year free</b>.</p>
         <img class="shot" src="images/ios-4.jpg" alt="Redeem Special Offer screen" loading="lazy"></div></li>
       <li><div class="step-body"><b>Confirm</b>
-        <p>Double-click the side button (or use Face ID / your password). It shows <b>3-month free trial, starting today</b>. Nothing is charged today.</p>
+        <p>Double-click the side button (or use Face ID / your password). It shows your <b class="offer-text">1 year free</b> trial starting today. Nothing is charged today.</p>
         <img class="shot" src="images/ios-5.jpg" alt="Apple In-App Purchase confirmation" loading="lazy"></div></li>
       <li><div class="step-body"><b>Offer redeemed</b>
         <p>Tap <b>Done</b>.</p>
@@ -154,11 +158,13 @@
 </div>
 <script>
   // Codes come from codes.json. Edit that file on GitHub to change them.
-  let CODES = { ios: { code: "MED32026", offer: "3 months free" }, android: { code: "MED32026", offer: "3 months free" } };
+  let CODES = { ios: { code: "MED12026", offer: "1 year free" }, android: { code: "MED32026", offer: "3 months free" } };
   let current = 'ios';
   function renderCode() {
     const c = CODES[current] || {};
-    document.getElementById('offer').textContent = c.offer || 'Free Premium';
+    document.getElementById('offer').textContent = (c.offer || 'Free Premium').toUpperCase();
+    document.getElementById('offer-for').textContent = current === 'ios' ? 'For iPhone / iPad' : 'For Android';
+    document.querySelectorAll('.offer-text').forEach(el => el.textContent = (CODES.ios && CODES.ios.offer) || 'your free period');
     document.getElementById('code').textContent = c.code || '';
     document.getElementById('has-code').hidden = !c.code;
     document.getElementById('no-code').hidden = !!c.code;
