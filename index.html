@@ -88,7 +88,7 @@
     <div class="pill"><small id="offer-for">For iPhone</small><span id="offer">1 YEAR FREE</span></div>
     <div id="has-code">
       <div class="lbl">Your offer code</div>
-      <div class="bigcode" id="code">MED32026</div>
+      <div class="bigcode" id="code">MED12026</div>
       <button type="button" class="copycode" id="copycode">Copy code</button>
       <p class="hint" id="hint">Then follow the steps below.</p>
     </div>
@@ -126,26 +126,19 @@
 
   <div id="android" role="tabpanel" aria-labelledby="tab-android" hidden>
     <ol class="steps">
-      <li><div class="step-body"><b>Open the plans</b>
-        <p>In Medivara, go to <b>Settings → Redeem Offer Code → Go to Plans</b>, or tap <b>Upgrade</b>.</p>
-        <img class="shot" src="images/android-1.jpg" loading="lazy" alt="Medivara plans screen"></div></li>
-      <li><div class="step-body"><b>Choose the 3-month plan</b>
-        <p>Select the <b>3-month plan</b> and tap <b>Subscribe</b>. The code only works on this plan.</p>
-        <img class="shot" src="images/android-2.jpg" loading="lazy" alt="3-month plan selected"></div></li>
-      <li><div class="step-body"><b>Open the payment dropdown</b>
-        <p>In the Google Play window, tap the <b>dropdown where your card is shown</b>.</p>
-        <img class="shot" src="images/android-3.jpg" loading="lazy" alt="Google Play payment window"></div></li>
-      <li><div class="step-body"><b>Redeem your code</b>
-        <p>Select <b>Redeem code</b>, paste or type the code above, and confirm.</p>
-        <img class="shot" src="images/android-4.jpg" loading="lazy" alt="Redeem code option"></div></li>
-      <li><div class="step-body"><b>Start your free period</b>
-        <p>Tap <b>Subscribe</b>. Google Play shows the free period before you confirm.</p>
-        <img class="shot" src="images/android-5.jpg" loading="lazy" alt="Subscribe with free trial"></div></li>
+      <li><div class="step-body"><b>Download Medivara</b>
+        <p>Search “Medivara – Pharmacology Q&amp;A” in Google Play and install it. Already installed? Update it to the latest version.</p></div></li>
+      <li><div class="step-body"><b>Open Redeem Offer Code</b>
+        <p>In Medivara, go to <b>Settings → Redeem Offer Code</b>.</p></div></li>
+      <li><div class="step-body"><b>Enter your code</b>
+        <p>Paste or type the code above, then tap <b>Redeem</b>.</p></div></li>
+      <li><div class="step-body"><b>Enjoy Premium</b>
+        <p>You'll see <b>“Premium unlocked! Enjoy Medivara.”</b> No payment details needed.</p></div></li>
     </ol>
-    <p class="note">Already had a Medivara subscription or free trial on this Google account? Google won't accept the code. Contact us below and we'll set up your access.</p>
+    <p class="note">Don't see a code box? Update Medivara in Google Play and try again.</p>
   </div>
 
-  <p class="note ok">After the free period, your subscription may renew unless you cancel it in App Store or Google Play subscription settings.</p>
+  <p class="note ok"><b>iPhone:</b> after the free period, your subscription may renew unless you cancel it in App Store settings.<br><b>Android:</b> Premium simply ends after the free period. Nothing is charged.</p>
 
   <section class="help" id="help">
     <h2>⚠️ Code not working?</h2>
@@ -158,7 +151,7 @@
 </div>
 <script>
   // Codes come from codes.json. Edit that file on GitHub to change them.
-  let CODES = { ios: { code: "MED12026", offer: "1 year free" }, android: { code: "MED32026", offer: "3 months free" } };
+  let CODES = { ios: { code: "MED12026", offer: "1 year free" }, android: { code: "MED12026", offer: "1 year free" } };
   let current = 'ios';
   function renderCode() {
     const c = CODES[current] || {};
